@@ -2,15 +2,8 @@
 {
     partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,6 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             tableLayoutPanel1 = new TableLayoutPanel();
@@ -63,20 +50,25 @@
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 1;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutPanel1.Size = new Size(800, 450);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // dgvMovies
             // 
+            dgvMovies.AllowUserToAddRows = false;
+            dgvMovies.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMovies.BackgroundColor = SystemColors.MenuHighlight;
             dgvMovies.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvMovies.Dock = DockStyle.Fill;
             dgvMovies.GridColor = SystemColors.InactiveBorder;
             dgvMovies.Location = new Point(253, 3);
+            dgvMovies.MultiSelect = false;
             dgvMovies.Name = "dgvMovies";
+            dgvMovies.ReadOnly = true;
+            dgvMovies.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvMovies.Size = new Size(544, 444);
             dgvMovies.TabIndex = 0;
+            dgvMovies.CellClick += dgvMovies_CellClick;
             // 
             // panel1
             // 
@@ -216,7 +208,7 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(157, 23);
             txtSearch.TabIndex = 0;
-            txtSearch.Click += txtSearch_TextChanged;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // Form1
             // 
@@ -225,7 +217,7 @@
             ClientSize = new Size(800, 450);
             Controls.Add(tableLayoutPanel1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Коллекция фильмов";
             tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvMovies).EndInit();
             panel1.ResumeLayout(false);
@@ -235,28 +227,7 @@
             ResumeLayout(false);
         }
 
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void btnClear_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        #endregion
-
+        #region Поля компонентов
         private TableLayoutPanel tableLayoutPanel1;
         private DataGridView dgvMovies;
         private Panel panel1;
@@ -274,5 +245,6 @@
         private Label Год;
         private Label Название;
         private Button btnDelete;
+        #endregion
     }
 }
